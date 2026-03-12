@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_dashboard"
+        android:title="Dashboard"
+        android:icon="@drawable/ic_nav_dashboard" />
+
+    <item
+        android:id="@+id/nav_products"
+        android:title="Products"
+        android:icon="@drawable/ic_nav_products" />
+
+    <item
+        android:id="@+id/nav_categories"
+        android:title="Categories"
+        android:icon="@drawable/ic_nav_categories" />
+
+    <item
+        android:id="@+id/nav_stock_in"
+        android:title="Stock In"
+        android:icon="@drawable/ic_nav_stock_in" />
+
+    <item
+        android:id="@+id/nav_stock_out"
+        android:title="Stock Out"
+        android:icon="@drawable/ic_nav_stock_out" />
+
+    <item
+        android:id="@+id/nav_transactions"
+        android:title="Transactions"
+        android:icon="@drawable/ic_nav_transactions" />
+
+    <item
+        android:id="@+id/nav_reports"
+        android:title="Reports"
+        android:icon="@drawable/ic_nav_reports" />
+
+    <item
+        android:id="@+id/nav_low_stock"
+        android:title="Low Stock"
+        android:icon="@drawable/ic_nav_low_stock" />
+
+    <item
+        android:id="@+id/nav_analytics"
+        android:title="Analytics"
+        android:icon="@drawable/ic_nav_analytics" />
+
+    <item
+        android:id="@+id/nav_settings"
+        android:title="Settings"
+        android:icon="@drawable/ic_nav_settings" />
+
+</menu>

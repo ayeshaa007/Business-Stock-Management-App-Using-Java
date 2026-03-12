@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1565C0"
+    android:gravity="center">
+
+    <!-- Logo Icon -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:layout_marginBottom="24dp"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="10dp"
+        app:cardBackgroundColor="#1976D2">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📦"
+                android:textSize="44sp" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- App Name -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="StockWise"
+        android:textColor="#FFFFFF"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.04" />
+
+    <!-- Business Category -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Inventory &amp; Business Management"
+        android:textColor="#BBDEFB"
+        android:textSize="13sp"
+        android:layout_marginTop="6dp" />
+
+    <!-- Thin divider -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="2dp"
+        android:background="#42A5F5"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="4dp" />
+
+    <!-- Retail / Wholesale tag -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Retail  •  Wholesale  •  Warehouse"
+        android:textColor="#5C9BD4"
+        android:textSize="11sp"
+        android:letterSpacing="0.05"
+        android:layout_marginTop="8dp" />
+
+    <!-- Progress bar -->
+    <ProgressBar
+        android:id="@+id/splash_progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminateTint="#FFFFFF"
+        android:layout_marginTop="52dp" />
+
+    <!-- Version -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="v1.0"
+        android:textColor="#5C9BD4"
+        android:textSize="11sp"
+        android:layout_marginTop="16dp" />
+
+</LinearLayout>

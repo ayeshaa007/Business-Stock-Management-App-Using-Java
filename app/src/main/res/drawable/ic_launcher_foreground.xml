@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Box body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28 L78,40 L78,68 L54,80 L30,68 L30,40 Z" />
+
+    <!-- Box top face (lighter shade) -->
+    <path
+        android:fillColor="#BBDEFB"
+        android:pathData="M54,28 L78,40 L54,52 L30,40 Z" />
+
+    <!-- Box right face (mid shade) -->
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M78,40 L78,68 L54,80 L54,52 Z" />
+
+    <!-- Upward arrow overlay (trend up = stock increasing) -->
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M47,58 L47,50 L43,50 L54,39 L65,50 L61,50 L61,58 Z" />
+
+</vector>

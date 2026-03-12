@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Colors -->
+    <color name="primary">#1565C0</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="primary_light">#E3F2FD</color>
+    <color name="accent">#FF6F00</color>
+
+    <!-- Status Colors -->
+    <color name="green">#2E7D32</color>
+    <color name="green_light">#E8F5E9</color>
+    <color name="red">#C62828</color>
+    <color name="red_light">#FFEBEE</color>
+    <color name="orange">#E65100</color>
+    <color name="orange_light">#FFF3E0</color>
+    <color name="purple">#6A1B9A</color>
+    <color name="purple_light">#F3E5F5</color>
+    <color name="blue">#1565C0</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#BDBDBD</color>
+
+    <!-- Background Colors -->
+    <color name="background">#F5F7FA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="divider">#EEEEEE</color>
+
+    <!-- Common -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="colorPrimary">#00796B</color>
+    <color name="colorPrimaryDark">#004D40</color>
+    <color name="colorAccent">#FF5722</color>
+
+</resources>
