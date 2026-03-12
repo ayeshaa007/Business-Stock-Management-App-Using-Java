@@ -190,27 +190,10 @@ public class AnalyticsActivity extends AppCompatActivity {
 
         List<StockTransaction> transactions = dbHelper.getAllTransactions();
 
+        // Show most recent 10, oldest first for natural reading
+        if (transactions.size() > 10)
+            transactions = transactions.subList(0, 10);
         Collections.reverse(transactions);
-
-        ArrayList<BarEntry> inEntries = new ArrayList<>();
-        ArrayList<BarEntry> outEntries = new ArrayList<>();
-        ArrayList<String> labels = new ArrayList<>();
-
-        int index = 0;
-
-        for (StockTransaction t : transactions) {
-
-            if (t.isStockIn()) {
-                inEntries.add(new BarEntry(index, t.getQuantity()));
-                outEntries.add(new BarEntry(index, 0));
-            } else {
-                outEntries.add(new BarEntry(index, t.getQuantity()));
-                inEntries.add(new BarEntry(index, 0));
-            }
-
-            labels.add("T" + (index + 1));
-            index++;
-        }
 
         if (transactions.isEmpty()) {
             barChart.clear();
@@ -219,36 +202,59 @@ public class AnalyticsActivity extends AppCompatActivity {
             return;
         }
 
+        ArrayList<BarEntry> inEntries  = new ArrayList<>();
+        ArrayList<BarEntry> outEntries = new ArrayList<>();
+        ArrayList<String>   labels     = new ArrayList<>();
+        int index = 0;
+
+        for (StockTransaction t : transactions) {
+            if (t.isStockIn()) {
+                inEntries.add(new BarEntry(index, t.getQuantity()));
+                outEntries.add(new BarEntry(index, 0f));
+            } else {
+                inEntries.add(new BarEntry(index, 0f));
+                outEntries.add(new BarEntry(index, t.getQuantity()));
+            }
+            labels.add("T" + (index + 1));
+            index++;
+        }
+
         BarDataSet inSet = new BarDataSet(inEntries, "Stock IN");
         inSet.setColor(Color.parseColor("#4CAF50"));
+        inSet.setDrawValues(false);
 
         BarDataSet outSet = new BarDataSet(outEntries, "Stock OUT");
         outSet.setColor(Color.parseColor("#F44336"));
+        outSet.setDrawValues(false);
+
+        float barWidth   = 0.35f;
+        float groupSpace = 0.2f;
+        float barSpace   = 0.05f;
+        int   groupCount = transactions.size();
 
         BarData data = new BarData(inSet, outSet);
-
-        float barWidth = 0.35f;
-        float groupSpace = 0.2f;
-        float barSpace = 0.05f;
-
         data.setBarWidth(barWidth);
 
         barChart.setData(data);
         barChart.getDescription().setEnabled(false);
-
         barChart.groupBars(0f, groupSpace, barSpace);
+
+        barChart.getXAxis().setAxisMinimum(0f);
+        float groupWidth = barWidth * 2 + groupSpace + barSpace * 2; // = 1.0f
+        barChart.getXAxis().setAxisMaximum(groupWidth * groupCount);
 
         XAxis xAxis = barChart.getXAxis();
         xAxis.setValueFormatter(new IndexAxisValueFormatter(labels));
         xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
-        xAxis.setGranularity(1f);
+        xAxis.setGranularity(groupWidth);
         xAxis.setCenterAxisLabels(true);
+        xAxis.setLabelCount(groupCount);
 
         YAxis left = barChart.getAxisLeft();
         left.setAxisMinimum(0);
 
         barChart.getAxisRight().setEnabled(false);
-
+        barChart.setVisibleXRangeMaximum(groupCount);
         if (firstLoad) barChart.animateY(800);
         barChart.invalidate();
     }

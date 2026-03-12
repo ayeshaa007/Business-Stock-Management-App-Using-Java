@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import com.ayesha.stockwise.R;
+import com.ayesha.stockwise.activities.SettingsActivity;
 
 
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductViewHolder> {
@@ -58,14 +59,17 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         holder.tvSku.setText("SKU: " + product.getSku());
         holder.tvCategory.setText(product.getCategoryName() != null ? product.getCategoryName() : "Uncategorized");
         holder.tvStock.setText(product.getCurrentStock() + " " + product.getUnit());
-        holder.tvPrice.setText("Buy: $" + String.format(Locale.US, "%.2f", product.getPurchasePrice()) +
-                "  |  Sell: $" + String.format(Locale.US, "%.2f", product.getSellingPrice()));
+        String currency = SettingsActivity.getCurrency(context);
+        if (holder.tvPurchasePrice != null)
+            holder.tvPurchasePrice.setText(currency + String.format(Locale.US, "%.2f", product.getPurchasePrice()));
+        if (holder.tvSellingPrice != null)
+            holder.tvSellingPrice.setText(currency + String.format(Locale.US, "%.2f", product.getSellingPrice()));
 
         // Stock status color
         if (product.isLowStock()) {
             holder.tvStock.setTextColor(ContextCompat.getColor(context, R.color.red));
             holder.tvStockStatus.setText("LOW STOCK");
-            holder.tvStockStatus.setTextColor(ContextCompat.getColor(context, R.color.red));
+            holder.tvStockStatus.setTextColor(android.graphics.Color.WHITE);
             holder.tvStockStatus.setVisibility(View.VISIBLE);
         } else {
             holder.tvStock.setTextColor(ContextCompat.getColor(context, R.color.green));
@@ -84,6 +88,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
 
     static class ProductViewHolder extends RecyclerView.ViewHolder {
         TextView tvName, tvSku, tvCategory, tvStock, tvPrice, tvStockStatus;
+        TextView tvPurchasePrice, tvSellingPrice;
         ImageButton btnStockUpdate, btnDelete;
 
         ProductViewHolder(@NonNull View itemView) {
@@ -92,7 +97,9 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
             tvSku = itemView.findViewById(R.id.tv_product_sku);
             tvCategory = itemView.findViewById(R.id.tv_product_category);
             tvStock = itemView.findViewById(R.id.tv_product_stock);
-            tvPrice = itemView.findViewById(R.id.tv_product_price);
+            tvPrice         = itemView.findViewById(R.id.tv_product_price);
+            tvPurchasePrice = itemView.findViewById(R.id.tv_purchase_price);
+            tvSellingPrice  = itemView.findViewById(R.id.tv_selling_price);
             tvStockStatus = itemView.findViewById(R.id.tv_stock_status);
             btnStockUpdate = itemView.findViewById(R.id.btn_stock_update);
             btnDelete = itemView.findViewById(R.id.btn_delete);

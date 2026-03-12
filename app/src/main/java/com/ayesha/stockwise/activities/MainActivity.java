@@ -321,9 +321,18 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
     private void setupBarChart() {
         List<StockTransaction> transactions = dbHelper.getAllTransactions();
-        Collections.reverse(transactions);
+
+        // Show most recent 10, oldest first (left to right on chart)
         if (transactions.size() > 10)
             transactions = transactions.subList(0, 10);
+        Collections.reverse(transactions); // oldest first for natural left-to-right reading
+
+        if (transactions.isEmpty()) {
+            barChart.clear();
+            barChart.setNoDataText("No transactions yet");
+            barChart.invalidate();
+            return;
+        }
 
         ArrayList<BarEntry>  inEntries  = new ArrayList<>();
         ArrayList<BarEntry>  outEntries = new ArrayList<>();
@@ -333,43 +342,50 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         for (StockTransaction t : transactions) {
             if (t.isStockIn()) {
                 inEntries.add(new BarEntry(index, t.getQuantity()));
-                outEntries.add(new BarEntry(index, 0));
+                outEntries.add(new BarEntry(index, 0f));
             } else {
+                inEntries.add(new BarEntry(index, 0f));
                 outEntries.add(new BarEntry(index, t.getQuantity()));
-                inEntries.add(new BarEntry(index, 0));
             }
             labels.add("T" + (index + 1));
             index++;
         }
 
-        if (transactions.isEmpty()) {
-            barChart.clear();
-            barChart.setNoDataText("No transactions yet");
-            barChart.invalidate();
-            return;
-        }
-
         BarDataSet inSet  = new BarDataSet(inEntries,  "Stock IN");
         inSet.setColor(Color.parseColor("#4CAF50"));
+        inSet.setDrawValues(false);
+
         BarDataSet outSet = new BarDataSet(outEntries, "Stock OUT");
         outSet.setColor(Color.parseColor("#F44336"));
+        outSet.setDrawValues(false);
+
+        float barWidth    = 0.35f;
+        float groupSpace  = 0.2f;
+        float barSpace    = 0.05f;
+        int   groupCount  = transactions.size();
 
         BarData data = new BarData(inSet, outSet);
-        data.setBarWidth(0.35f);
+        data.setBarWidth(barWidth);
 
         barChart.setData(data);
         barChart.getDescription().setEnabled(false);
-        barChart.groupBars(0f, 0.2f, 0.05f);
+        barChart.groupBars(0f, groupSpace, barSpace);
+
+        // Set x axis range correctly so all groups are visible
+        barChart.getXAxis().setAxisMinimum(0f);
+        float groupWidth = barWidth * 2 + groupSpace + barSpace * 2; // = 1.0f
+        barChart.getXAxis().setAxisMaximum(groupWidth * groupCount);
 
         XAxis xAxis = barChart.getXAxis();
         xAxis.setValueFormatter(new IndexAxisValueFormatter(labels));
         xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
-        xAxis.setGranularity(1f);
+        xAxis.setGranularity(groupWidth);
         xAxis.setCenterAxisLabels(true);
+        xAxis.setLabelCount(groupCount);
 
         barChart.getAxisLeft().setAxisMinimum(0);
         barChart.getAxisRight().setEnabled(false);
-        barChart.animateY(1200);
+        barChart.setVisibleXRangeMaximum(groupCount);
         barChart.invalidate();
     }
 

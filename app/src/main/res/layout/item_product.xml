@@ -4,9 +4,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="6dp"
-    app:cardCornerRadius="10dp"
-    app:cardElevation="3dp">
+    android:layout_marginBottom="8dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="1dp"
+    app:cardBackgroundColor="@android:color/white">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,12 +15,13 @@
         android:orientation="vertical"
         android:padding="14dp">
 
-        <!-- Top Row: Name + Buttons -->
+        <!-- Row 1: Product name + action buttons -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:layout_marginBottom="6dp">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -31,10 +33,11 @@
                     android:id="@+id/tv_product_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:paddingBottom="10dp"
                     android:text="Product Name"
+                    android:textColor="#1A1A1A"
                     android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary"/>
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -46,61 +49,68 @@
                         android:id="@+id/tv_product_sku"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="SKU: -"
+                        android:text="SKU: —"
                         android:textSize="11sp"
-                        android:textColor="@color/text_secondary"/>
+                        android:textColor="#999999" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text=" • "
+                        android:text="  ·  "
                         android:textSize="11sp"
-                        android:textColor="@color/text_secondary"/>
+                        android:textColor="#CCCCCC" />
 
                     <TextView
                         android:id="@+id/tv_product_category"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginLeft="15dp"
                         android:text="Category"
+                        android:textColor="#1565C0"
                         android:textSize="11sp"
-                        android:textColor="@color/primary"/>
+                        android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Stock update button -->
             <ImageButton
                 android:id="@+id/btn_stock_update"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
-                android:src="@android:drawable/ic_menu_upload"
-                android:background="@drawable/icon_btn_bg_green"
-                android:padding="6dp"
-                android:layout_marginStart="4dp"
-                android:contentDescription="Update Stock"
-                app:tint="@color/white" />
+                android:src="@drawable/ic_nav_stock_in"
+                android:background="@drawable/btn_green_round"
+                android:padding="8dp"
+                android:layout_marginEnd="8dp"
+                app:tint="@android:color/white"
+                android:contentDescription="Update Stock" />
 
+            <!-- Delete button -->
             <ImageButton
                 android:id="@+id/btn_delete"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
-                android:src="@android:drawable/ic_menu_delete"
-                android:background="@drawable/icon_btn_bg_red"
-                android:padding="6dp"
-                android:layout_marginStart="6dp"
-                android:contentDescription="Delete Product"
-                app:tint="@color/white" />
+                android:src="@drawable/ic_nav_low_stock"
+                android:background="@drawable/btn_red_round"
+                android:padding="8dp"
+                app:tint="@android:color/white"
+                android:contentDescription="Delete Product" />
         </LinearLayout>
 
         <!-- Divider -->
-        <View android:layout_width="match_parent" android:layout_height="1dp"
-            android:background="#EEEEEE" android:layout_marginTop="10dp" android:layout_marginBottom="8dp"/>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#F0F0F0"
+            android:layout_marginBottom="8dp" />
 
-        <!-- Bottom Row: Stock + Price + Status -->
+        <!-- Row 2: Prices -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:layout_marginBottom="6dp">
 
+            <!-- Purchase price -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -108,39 +118,104 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/tv_product_price"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Buy: $0.00  |  Sell: $0.00"
-                    android:textSize="11sp"
-                    android:textColor="@color/text_secondary"/>
+                    android:text="PURCHASE PRICE"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:textColor="#999999"
+                    android:letterSpacing="0.05" />
+
+                <TextView
+                    android:id="@+id/tv_purchase_price"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="$0.00"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#E65100"
+                    android:layout_marginTop="2dp" />
             </LinearLayout>
 
+            <!-- Selling price -->
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SELLING PRICE"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:textColor="#999999"
+                    android:letterSpacing="0.05" />
+
+                <TextView
+                    android:id="@+id/tv_selling_price"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="$0.00"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#2E7D32"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <!-- Stock level -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:orientation="vertical"
                 android:gravity="end">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="IN STOCK"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:textColor="#999999"
+                    android:letterSpacing="0.05" />
 
                 <TextView
                     android:id="@+id/tv_product_stock"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0 pcs"
-                    android:textSize="16sp"
+                    android:textSize="14sp"
                     android:textStyle="bold"
-                    android:textColor="@color/green"/>
-
-                <TextView
-                    android:id="@+id/tv_stock_status"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="LOW STOCK"
-                    android:textSize="10sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/red"
-                    android:visibility="gone"/>
+                    android:textColor="#1565C0"
+                    android:layout_marginTop="2dp" />
             </LinearLayout>
         </LinearLayout>
+
+        <!-- Row 3: Low stock warning badge (hidden by default) -->
+        <TextView
+            android:id="@+id/tv_stock_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:text="! LOW STOCK"
+            android:textColor="#FFFFFF"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_badge_red"
+            android:visibility="gone" />
+
+        <!-- Hidden combined price field (kept for adapter compatibility) -->
+        <TextView
+            android:id="@+id/tv_product_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
     </LinearLayout>
 </androidx.cardview.widget.CardView>
